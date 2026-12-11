@@ -186,15 +186,6 @@
         pageLabel: 'Watch and read more →'
       },
       {
-        model: 'game',
-        title: 'Game',
-        year: '2026',
-        materials: '',
-        image: '',
-        process: [],
-        text: ''
-      },
-      {
         model: 'echoes',
         title: 'Echoes of the Past',
         year: '2026',
@@ -204,15 +195,6 @@
         text: "An installation about the High Line and its change from an industrial railway into a public park. We drew the old High Line and the High Line of today on separate pieces of fabric and hung them on ropes, one layer behind another, so the two times overlap. There are no written or spoken instructions. Visitors walk into the layers, touch and move the fabric, and find their own way through the drawings, textures and LED light. We first planned to install it on the High Line itself, but the site required a permit, so we rebuilt it at D12. The space still let people wander through and handle the fabric, which was the experience we wanted. Made with Sera Eryorulmaz for Instruction Sets for Strangers, MS1, Parsons, Fall 2026.",
         page: 'echoes.html',
         pageLabel: 'Read the project →'
-      },
-      {
-        model: 'kite',
-        title: 'xFab Redux',
-        year: '2026',
-        materials: 'liquid latex',
-        image: '',
-        process: [],
-        text: ''
       }
     ];
 
@@ -819,19 +801,7 @@
             .concat(line('Gb3+Db4:3 Eb3+Bb3:3 Ab2+Eb3+Cb4:3 Gb2+Db3+Bb3:3', 12, 0.45));
           return { ev, len: 24 };
         } },
-      { // 03 Game
-        name: 'L. van Beethoven — Für Elise', bpm: 72, beats: 1.5,
-        build() {
-          const s = 0.25;
-          const ev = line(`E5:${s} D#5:${s} E5:${s} D#5:${s} E5:${s} B4:${s} D5:${s} C5:${s} A4:${2 * s} r:${s} C4:${s} E4:${s} A4:${s} B4:${2 * s} r:${s} E4:${s} G#4:${s} B4:${s} C5:${2 * s} r:${s} E4:${s}
-                            E5:${s} D#5:${s} E5:${s} D#5:${s} E5:${s} B4:${s} D5:${s} C5:${s} A4:${2 * s} r:${s} C4:${s} E4:${s} A4:${s} B4:${2 * s} r:${s} E4:${s} C5:${s} B4:${s} A4:${4 * s} r:${2 * s}`, 0, 0.8);
-          [[2, 'A2'], [3.5, 'E2'], [5, 'A2'], [8, 'A2'], [9.5, 'E2'], [11, 'A2']].forEach(([t, n]) => {
-            const r = M(n);
-            ev.push([t, r, 0.25, 0.5], [t + 0.25, r + 7, 0.25, 0.45], [t + 0.5, r + 12, 0.25, 0.45]);
-          });
-          return { ev, len: 12.5 };
-        } },
-      { // 04 Echoes of the Past
+      { // 03 Echoes of the Past
         name: 'Erik Satie — Gymnopédie No. 1', bpm: 72, beats: 3,
         build() {
           const ev = [];
@@ -841,13 +811,6 @@
             (even ? ['B3', 'D4', 'F#4'] : ['A3', 'C#4', 'F#4']).forEach(n => ev.push([t + 1, M(n), 2, 0.38]));
           }
           return { ev: ev.concat(line('F#5:1 A5:1 G5:1 F#5:1 C#5:1 B4:1 C#5:1 D5:1 A4:1 F#4:6 r:3 F#5:1 A5:1 G5:1 F#5:1 C#5:1 B4:1 C#5:1 D5:1 A4:1 C#5:6', 12, 0.75)), len: 48 };
-        } },
-      { // 05 xFab Redux
-        name: 'C. Petzold — Minuet in G (from the Anna Magdalena notebook)', bpm: 120, beats: 3,
-        build() {
-          const ev = line('D5:1 G4:0.5 A4:0.5 B4:0.5 C5:0.5 D5:1 G4:1 G4:1 E5:1 C5:0.5 D5:0.5 E5:0.5 F#5:0.5 G5:1 G4:1 G4:1 C5:1 D5:0.5 C5:0.5 B4:0.5 A4:0.5 B4:1 C5:0.5 B4:0.5 A4:0.5 G4:0.5 F#4:1 G4:0.5 A4:0.5 B4:0.5 G4:0.5 A4:3', 0, 0.75)
-            .concat(line('G3+B3+D4:3 B3:3 C4:3 B3:3 A3:3 G3:3 D4:3 D3:3', 0, 0.45));
-          return { ev, len: 24 };
         } }
     ];
     PIECES.forEach(p => Object.assign(p, p.build()));
