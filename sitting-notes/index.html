@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitting Notes — Yuzi Gong</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500&family=Zen+Maru+Gothic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111; --muted:#9a9a9a; --line:#ececec;
+    --k1:#5A2D9C; --k2:#E3609B; --k3:#5E5E60; --k4:#EE7A2E; --k5:#E886AF;
+    --sans:"Quicksand","Zen Maru Gothic","Hiragino Maru Gothic ProN","Yuanti SC",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  b{font-weight:500}
+  .mono,.muted{color:var(--muted);font-size:13px}
+
+  header{display:flex;justify-content:space-between;align-items:baseline;padding:24px;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);z-index:5}
+  header strong{font-weight:500}
+  header nav{display:flex;gap:24px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px 120px}
+
+  .title{padding:9vh 0 40px}
+  .title h1{margin:0;font-weight:500;font-size:clamp(34px,5.4vw,72px);line-height:1.05;letter-spacing:-.01em}
+  .title .meta{margin-top:14px;color:var(--muted)}
+  .title .lead{margin-top:28px;max-width:620px}
+  .lead{font-size:22px;line-height:1.45;margin:0}
+
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:18px 0 0;border-top:1px solid var(--line)}
+  .facts span{display:block;color:var(--muted);font-size:13px;margin-bottom:2px}
+
+  /* 可以按的五个键 */
+  .bench{padding:64px 0 0}
+  .bench .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px;background:#f4efe6;border-radius:18px}
+  .key{appearance:none;border:0;cursor:pointer;height:120px;border-radius:12px;position:relative;
+       transition:transform .25s ease,filter .25s ease,box-shadow .25s ease;filter:saturate(.5) brightness(1.08);box-shadow:0 5px 0 rgba(0,0,0,.12)}
+  .key:hover{filter:saturate(.8)}
+  .key.on{transform:translateY(4px);filter:saturate(1.05);box-shadow:0 1px 0 rgba(0,0,0,.12)}
+  .key span{position:absolute;left:12px;bottom:8px;color:#fff;font-size:13px;opacity:.9}
+  .k1{background:var(--k1)} .k2{background:var(--k2)} .k3{background:var(--k3)} .k4{background:var(--k4)} .k5{background:var(--k5)}
+  .legend{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px;padding:0 12px}
+  .state{margin-top:14px;min-height:24px;color:var(--ink)}
+
+  figure{margin:0}
+  figure img{display:block;width:100%;height:auto;background:#f1eee9}
+  figcaption{margin-top:8px;font-size:13px;line-height:1.5;color:var(--muted)}
+  figcaption b{color:var(--ink)}
+  .full{padding:64px 0 0}
+
+  section.s{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;padding:64px 0 0}
+  section.s h2{margin:0;font-size:14px;font-weight:500;position:sticky;top:96px;align-self:start}
+  section.s h2 .mono{display:block;margin-bottom:2px}
+  .txt{max-width:680px}
+  .txt p{margin:0 0 1em}
+  .txt h3{font-weight:500;font-size:15px;margin:28px 0 8px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 8px}
+  .pair img{aspect-ratio:4/3;object-fit:cover}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid img{aspect-ratio:16/9;object-fit:cover}
+  table{width:100%;border-collapse:collapse;margin:8px 0 24px}
+  th,td{text-align:left;padding:12px 12px 12px 0;border-top:1px solid var(--line);vertical-align:top}
+  td:first-child{white-space:nowrap;padding-right:20px}
+  td:last-child{color:var(--muted)}
+  ol,ul{padding-left:18px;margin:0 0 16px} li{margin-bottom:6px}
+  blockquote{margin:0;padding-left:20px;border-left:2px solid var(--k2);font-size:18px;line-height:1.7}
+  .screen{position:relative;aspect-ratio:16/9;background:#f1eee9;overflow:hidden}
+  .screen iframe,.screen .poster,.screen .poster img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+  .poster .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;transition:transform .2s,background .2s}
+  .poster .play::after{content:"";border-left:24px solid #111;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+  .poster:hover .play{transform:scale(1.08);background:var(--k2)}
+  .poster:hover .play::after{border-left-color:#fff}
+
+  footer{max-width:1180px;margin:0 auto;padding:0 24px 32px;display:flex;justify-content:space-between;color:var(--muted)}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:760px){
+    .facts{grid-template-columns:1fr 1fr}
+    section.s{grid-template-columns:1fr;gap:12px;padding-top:48px}
+    section.s h2{position:static}
+    .pair,.grid{grid-template-columns:1fr}
+    .key{height:80px}
+    .legend{font-size:11px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div><strong><a href="../index.html">Yuzi Gong</a></strong><br><span class="muted">Design &amp; Technology, Parsons</span></div>
+  <nav><a href="../index.html">← Index</a></nav>
+</header>
+
+<div class="wrap">
+
+<div class="title">
+  <h1>Sitting Notes</h1>
+  <div class="meta">2026 · interactive sound bench · Major Studio 1, MFA Design &amp; Technology, Parsons</div>
+  <p class="lead">A street bench with five felt keys that turns sitting down into shared, layered music between strangers.</p>
+</div>
+
+<div class="facts">
+  <div><span>Year</span>2026</div>
+  <div><span>Context</span>MFA Design &amp; Technology, Parsons</div>
+  <div><span>Media</span>Bench, felt, chipboard, FSR sensors, Arduino, DFPlayer Mini, speaker</div>
+  <div><span>Video</span><a href="https://youtu.be/twMqK6OThpM" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+</div>
+
+<!-- playable keys -->
+<div class="bench">
+  <div class="head">
+    <span class="mono">Try it · tap the keys to sit down</span>
+    <span class="mono">Sound on</span>
+  </div>
+  <div class="keys" id="keys">
+    <button class="key k1" data-i="0" aria-pressed="false" aria-label="Key 1, rhythm, bass"><span>1</span></button>
+    <button class="key k2" data-i="1" aria-pressed="false" aria-label="Key 2, rhythm, marimba"><span>2</span></button>
+    <button class="key k3" data-i="2" aria-pressed="false" aria-label="Key 3, melody, electric piano"><span>3</span></button>
+    <button class="key k4" data-i="3" aria-pressed="false" aria-label="Key 4, melody, vibraphone"><span>4</span></button>
+    <button class="key k5" data-i="4" aria-pressed="false" aria-label="Key 5, melody, piano"><span>5</span></button>
+  </div>
+  <div class="legend">
+    <span class="mono">Rhythm · bass</span><span class="mono">Rhythm · marimba</span>
+    <span class="mono">Melody · e-piano</span><span class="mono">Melody · vibraphone</span><span class="mono">Melody · piano</span>
+  </div>
+  <p class="state mono" id="state">Empty bench</p>
+</div>
+
+<figure class="full reveal">
+  <img src="images/four.jpg" alt="Four people sitting together on the bench on a city sidewalk">
+</figure>
+
+<section class="s reveal">
+  <h2><span class="mono">01</span>Concept</h2>
+  <div class="txt">
+    <p class="lead">Can furniture actually be an instrument, not just look like one?</p>
+    <p style="margin-top:20px">A bench is something everyone already uses. Each felt key hides a pressure sensor: sitting on it adds a layer of music, so whoever sits next to you joins in instead of cutting you off. A short pause on a busy street becomes a moment of rest and play shared between strangers.</p>
+  </div>
+</section>
+
+<section class="s reveal">
+  <h2><span class="mono">02</span>Process</h2>
+  <div class="txt">
+    <div class="pair">
+      <figure><img src="images/model.jpg" alt="Laser-cut model of a wave-shaped lounger with strings"><figcaption>Early model: strings and kalimba tines under the slats</figcaption></figure>
+      <figure><img src="images/bench.jpg" alt="The bench with five felt keys" style="object-fit:contain;background:#fff"><figcaption>Final: a bench with five felt keys</figcaption></figure>
+    </div>
+    <p style="margin-top:16px">I started with mechanical sound, plucking strings and flicking kalimba tines. They needed tuning I couldn’t guarantee every time someone sat down, so I kept the idea, not the mechanism: <b>sitting itself plays it.</b></p>
+  </div>
+</section>
+
+<section class="s reveal">
+  <h2><span class="mono">03</span>How it works</h2>
+  <div class="txt">
+    <p class="lead">5 FSR sensors → Arduino Uno → DFPlayer Mini → speaker</p>
+    <p style="margin-top:16px">The sound module plays one file at a time, so I composed 31 loops in an ambient, environmental-music style, one for every combination of seats.</p>
+  </div>
+</section>
+
+<section class="s reveal">
+  <h2><span class="mono">04</span>Video</h2>
+  <div class="txt">
+    <div class="screen">
+      <iframe src="https://www.youtube-nocookie.com/embed/twMqK6OThpM?rel=0&modestbranding=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Sitting Notes video"></iframe>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <span>Sitting Notes · Yuzi Gong · 2026</span>
+  <a href="../index.html">← Back to index</a>
+</footer>
+
+<script>
+// Five looping layers; a pressed key fades its layer in, like sitting down.
+// Uses <audio> elements so it also works when the file is opened locally.
+(function(){
+  const names=['bass','marimba','e-piano','vibraphone','piano'];
+  const on=[false,false,false,false,false], target=[0,0,0,0,0];
+  const state=document.getElementById('state');
+  let tracks=null;
+  function init(){
+    tracks=[1,2,3,4,5].map(i=>{const a=new Audio('audio/key'+i+'.mp3');a.loop=true;a.preload='auto';a.volume=0;return a;});
+    tracks.forEach(a=>{a.currentTime=0;a.play().catch(()=>{state.textContent='Click again to start sound';});});
+    setInterval(()=>tracks.forEach((a,i)=>{
+      const step=target[i]>a.volume?0.12:0.03;
+      if(Math.abs(a.volume-target[i])<=step) a.volume=target[i];
+      else a.volume+= target[i]>a.volume?step:-step;
+    }),40);
+    // keep layers in time with the first one
+    setInterval(()=>tracks.forEach((a,i)=>{ if(i>0 && Math.abs(a.currentTime-tracks[0].currentTime)>0.15) a.currentTime=tracks[0].currentTime; }),1000);
+  }
+  function render(){
+    const list=on.map((v,i)=>v?names[i]:null).filter(Boolean);
+    state.textContent=list.length?list.length+' seat'+(list.length>1?'s':'')+' · '+list.join(' + '):'Empty bench';
+  }
+  document.querySelectorAll('.key').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(!tracks) init();
+      const i=+btn.dataset.i; on[i]=!on[i]; target[i]=on[i]?0.9:0;
+      btn.classList.toggle('on',on[i]); btn.setAttribute('aria-pressed',on[i]);
+      render();
+    });
+  });
+})();
+// 本地双击打开（file://）时 YouTube 不能嵌入，换成可以点的封面
+if (location.protocol === 'file:') {
+  const f = document.querySelector('.screen iframe');
+  if (f) f.outerHTML = '<a class="poster" href="https://youtu.be/twMqK6OThpM" target="_blank" rel="noopener"><img src="images/four.jpg" alt="Sitting Notes"><span class="play"></span></a>';
+}
+// gentle reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
