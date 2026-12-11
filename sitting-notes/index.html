@@ -34,7 +34,6 @@
   .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:18px 0 0;border-top:1px solid var(--line)}
   .facts span{display:block;color:var(--muted);font-size:13px;margin-bottom:2px}
 
-  /* 可以按的五个键 */
   .bench{padding:64px 0 0}
   .bench .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
   .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px;background:#f4efe6;border-radius:18px}
@@ -180,8 +179,6 @@
 </footer>
 
 <script>
-// Five looping layers; a pressed key fades its layer in, like sitting down.
-// Uses <audio> elements so it also works when the file is opened locally.
 (function(){
   const names=['bass','marimba','e-piano','vibraphone','piano'];
   const on=[false,false,false,false,false], target=[0,0,0,0,0];
@@ -211,7 +208,6 @@
     });
   });
 })();
-// 本地双击打开（file://）时 YouTube 不能嵌入，换成可以点的封面
 if (location.protocol === 'file:') {
   const f = document.querySelector('.screen iframe');
   if (f) f.outerHTML = '<a class="poster" href="https://youtu.be/twMqK6OThpM" target="_blank" rel="noopener"><img src="images/four.jpg" alt="Sitting Notes"><span class="play"></span></a>';

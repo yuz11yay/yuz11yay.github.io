@@ -11,7 +11,7 @@
       --ink: #111;
       --muted: #9a9a9a;
       --line: #ececec;
-      --orange: #f08a24;        /* 橘子色，只用在少数地方 */
+      --orange: #f08a24;
       --sans: "Quicksand", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yuanti SC", sans-serif;
     }
     * { box-sizing: border-box; }
@@ -51,7 +51,6 @@
     .lead { font-size: 22px; line-height: 1.45; margin: 0; }
     p { margin: 0 0 1em; }
 
-    /* 三段结构的时间轴 */
     .timeline { display: grid; grid-template-columns: 30fr 35fr 35fr; gap: 3px; margin: 4px 0 18px; }
     .timeline div { height: 10px; border-radius: 999px; }
     .timeline div:nth-child(1) { background: #f7c48a; }
@@ -61,22 +60,18 @@
     .parts h3 { margin: 0 0 4px; font-size: 15px; font-weight: 500; }
     .parts .t { color: var(--muted); font-size: 13px; display: block; margin-bottom: 6px; }
 
-    /* 旁白：中英切换 */
     .vo-tabs { display: flex; gap: 16px; margin-bottom: 16px; }
     .vo { white-space: pre-line; font-size: 18px; line-height: 1.75; border-left: 2px solid var(--orange); padding-left: 20px; }
     .vo[hidden] { display: none; }
 
-    /* 两种画面质感 */
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
     .two div { border-top: 1px solid var(--line); padding-top: 12px; }
     .two h3 { margin: 0 0 4px; font-size: 15px; font-weight: 500; }
 
-    /* 参考 */
     .refs { list-style: none; margin: 0; padding: 0; }
     .refs li { display: grid; grid-template-columns: 240px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
     .refs li span { color: var(--muted); }
 
-    /* 分镜 */
     .boards { display: flex; gap: 12px; overflow-x: auto; padding: 4px 0 12px; scroll-snap-type: x mandatory; }
     .boards img { height: 420px; flex: none; scroll-snap-align: start; border: 1px solid var(--line); cursor: zoom-in; }
 
@@ -110,7 +105,6 @@
       <div class="meta">2026 · experimental film · 10 min · Goldsmiths, University of London</div>
     </div>
 
-    <!-- 影片：YouTube。想换视频，把 embed/ 后面的编号换掉 -->
     <div class="screen">
       <iframe src="https://www.youtube-nocookie.com/embed/pWfJw-fdz7M?rel=0&modestbranding=1&color=white"
         title="Orange! Orange!! Orange!!!" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
@@ -226,14 +220,11 @@ to lightly touch someone else’s, your, life.</div>
     document.getElementById('lightbox').addEventListener('click', e => { e.currentTarget.hidden = true; });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('lightbox').hidden = true; });
 
-    // 在电脑上直接双击打开（file://）时，YouTube 不让嵌入（错误 153），
-    // 这时换成一张可以点的封面，点了去 YouTube 看；网站上线后会自动显示播放器
     if (location.protocol === 'file:') {
       const frame = document.querySelector('.screen iframe');
       frame.outerHTML = '<a class="poster" href="https://youtu.be/pWfJw-fdz7M" target="_blank" rel="noopener"><img src="images/film.jpg" alt="Orange! Orange!! Orange!!!"><span class="play"></span></a>';
     }
 
-    // 旁白中英切换
     document.querySelectorAll('[data-vo]').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('[data-vo]').forEach(x => x.classList.toggle('on', x === b));
       document.getElementById('vo-en').hidden = b.dataset.vo !== 'en';
