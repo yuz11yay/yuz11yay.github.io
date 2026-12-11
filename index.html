@@ -136,7 +136,7 @@
   </header>
 
   <aside class="side"><ol id="list"></ol></aside>
-  <div class="hint">click a CD to play it · drag the headphones · drag to look around</div>
+  <div class="hint">click a CD to load it · drag the headphones · drag to look around</div>
   <div class="caption"><span id="cap-title"></span><br><span class="muted" id="cap-mat"></span></div>
 
   <div class="panel" id="panel" hidden>
@@ -857,7 +857,10 @@
         evIdx++;
       }
     }
+    // 音乐开关：先关掉。想恢复配乐，把 false 改成 true
+    const MUSIC = false;
     function startMusic(i) {
+      if (!MUSIC) { playing = i; paused = false; elapsed = 0; return; }
       ensureAudio(); ensureReverb();
       stopMusic();
       playing = i; paused = false; elapsed = 0;
@@ -884,6 +887,7 @@
     }
     function togglePause() {
       if (inPlayer < 0 || busy) return;
+      if (!MUSIC) { paused = !paused; updateButtons(); return; }
       if (paused) {
         ensureAudio(); paused = false; resumeAt = audio.currentTime;
         if (recording) recording.forEach(a => a.play());
@@ -946,7 +950,7 @@
     const capBox = document.querySelector('.caption');
     const controls = document.createElement('div');
     controls.style.cssText = 'margin-top:14px;display:flex;gap:14px;justify-content:flex-end;align-items:center;';
-    controls.innerHTML = '<button id="btn-play">Pause</button><button id="btn-open">Open work <span>→</span></button>';
+    controls.innerHTML = '<button id="btn-play"' + (MUSIC ? '' : ' style="display:none"') + '>Pause</button><button id="btn-open">Open work <span>→</span></button>';
     const css = document.createElement('style');
     css.textContent = `
       #btn-open {
@@ -973,7 +977,7 @@
     document.getElementById('btn-open').addEventListener('click', () => { if (inPlayer >= 0) open(inPlayer); });
     updateButtons();
     document.getElementById('cap-title').textContent = 'Choose a CD';
-    document.getElementById('cap-mat').textContent = 'each work has its own track';
+    document.getElementById('cap-mat').textContent = 'click one to see the work';
 
     // 左边列表：点一下就放那张 CD
     WORKS.forEach((w, i) => {
